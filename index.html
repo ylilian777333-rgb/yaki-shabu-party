@@ -42,12 +42,9 @@ h1 .em{color:var(--grill)}
 /* ---------- cards ---------- */
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 16px 17px;
   box-shadow:var(--shadow);margin-top:16px}
-.nameline{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
-.nameline input{flex:1;min-width:0;font:inherit;font-weight:700;color:var(--ink);
-  border:none;border-bottom:2.5px dashed var(--grill-line);background:transparent;padding:5px 2px;outline:none}
-.nameline input::placeholder{color:#D3C0AC;font-weight:500}
-.nameline input:focus{border-bottom-color:var(--grill)}
-.howto{font-size:13.5px;color:var(--sub);margin-top:11px;padding-top:11px;border-top:1.5px dashed var(--line);line-height:1.85}
+.welcome p{font-size:14.5px;font-weight:600;line-height:2.05}
+.howto{font-size:13.5px;font-weight:500!important;color:var(--sub);margin-top:11px;padding-top:11px;
+  border-top:1.5px dashed var(--line);line-height:1.85}
 
 /* ---------- section ---------- */
 section.menu{margin-top:26px}
@@ -77,7 +74,7 @@ section.menu{margin-top:26px}
 .box svg{width:12px;height:12px;opacity:0;transform:scale(.3);transition:.26s cubic-bezier(.34,1.56,.64,1)}
 .item.on .box svg{opacity:1;transform:scale(1)}
 .ico{font-size:17px;line-height:1;flex:0 0 auto}
-.nm{font-size:14.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm{font-size:14.5px;font-weight:700;letter-spacing:.1px;line-height:1.32;word-break:break-word;min-width:0}
 .pop{position:absolute;right:7px;top:0;font-size:15px;pointer-events:none;animation:pop .75s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:translateY(2px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.25)}}
 
@@ -157,20 +154,18 @@ footer b{color:var(--grill)}
     <path d="M100 69 h-15 M100 78 h-15" stroke="#D8BCA1" stroke-width="2.2" stroke-linecap="round"/>
   </svg>
 
-  <h1>烤<span class="em">涮</span>一体 · 周末小聚</h1>
+  <h1>欢迎来我家吃<span class="em">烤涮一体</span></h1>
   <div class="when">🗓 9 月 5 日 周六 · 18:00 · 我家</div>
-  <p class="hi">欢迎来我家吃烤涮一体！🍻<br>下面是菜单，<b>勾你想吃的</b>，我提前买好～</p>
+  <p class="hi">锅已经洗好、肉也在路上 🍻<br>这是这次准备的全部菜，<b>空着肚子来就行</b>～</p>
 </header>
 
 <div class="wrap">
 
-  <div class="card">
-    <div class="nameline">
-      <span>我是</span>
-      <input id="who" placeholder="写下你的名字吧～" maxlength="12" autocomplete="off">
-      <span>🐾</span>
-    </div>
-    <p class="howto">💡 想吃的点一下就好，<b>可以多选</b>；选完拉到最底下点「复制我的清单」，粘贴发给我就行啦 💛</p>
+  <div class="card welcome">
+    <p>🍖 <b>一半烤、一半涮</b>，两边同时开火</p>
+    <p>🍻 <b>什么都不用带</b>，人来就好</p>
+    <p>🌸 忌口或过敏记得提前跟我说一声</p>
+    <p class="howto">下面是完整菜单，分「烤肉」和「涮菜」两边～<br>（方框是我自己备菜打勾用的，你们随意看 🐾）</p>
   </div>
 
   <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -213,8 +208,8 @@ footer b{color:var(--grill)}
   </div>
 
   <div class="card note">
-    <label>🌸 有什么忌口 / 过敏 / 特别想吃的？</label>
-    <textarea id="note" placeholder="比如：不吃香菜、对虾过敏、想喝奶茶、要多一点肥牛～"></textarea>
+    <label>📝 备菜笔记（还要买什么、要切多少）</label>
+    <textarea id="note" placeholder="比如：藕要切薄片、肥牛买 2 盒、蘸料碗还差 3 个～"></textarea>
   </div>
 
   <footer>
@@ -242,8 +237,8 @@ footer b{color:var(--grill)}
 
 <div class="bar">
   <div class="barin">
-    <div class="tally"><b id="n">0</b> 样<small>已选好</small></div>
-    <button class="btn" id="copy">📋 复制我的清单</button>
+    <div class="tally"><b id="n">0</b>/<span id="tot">0</span><small>已备好</small></div>
+    <button class="btn" id="copy">🛒 复制还没买的</button>
     <button class="clr" id="clear">清空</button>
   </div>
 </div>
@@ -254,20 +249,18 @@ footer b{color:var(--grill)}
 const DATA=[
  {title:'烤肉',icon:'i-grill',c:'grill',desc:'刷上油、滋滋作响的那一半 🔥',
   groups:[
-   ['牛肉',[['🥩','雪花牛肉'],['🥩','牛小排'],['🐂','肥牛片'],['👅','厚切牛舌']]],
-   ['猪 · 鸡 · 羊',[['🥓','五花肉'],['🍖','梅花肉'],['🍗','鸡翅中'],['🍢','鸡软骨'],['🐑','羊肉串'],['🌭','小香肠']]],
-   ['海鲜',[['🦐','大虾'],['🦪','扇贝'],['🦑','鱿鱼须'],['🐟','秋刀鱼']]],
-   ['烤蔬菜',[['🍄','杏鲍菇'],['🧅','洋葱圈'],['🫑','彩椒'],['🌽','玉米'],['🍠','红薯片'],['🍆','茄子'],['🎃','南瓜片'],['🧄','蒜片']]],
-   ['加料',[['🍘','年糕'],['🧀','芝士'],['🥬','生菜包肉'],['🍍','菠萝'],['🥔','土豆片']]]
+   ['肉 · 海鲜',[['🥩','雪花牛肉'],['🍖','牛小排'],['🐂','肥牛片'],['🥓','五花肉'],['🍗','鸡翅中'],['🍢','鸡软骨'],['🌭','小香肠'],['🦐','大虾']]],
+   ['烤蔬菜',[['🪷','藕片'],['🥒','云南小瓜'],['🍄','杏鲍菇'],['🧅','洋葱圈'],['🫑','彩椒'],['🌽','玉米'],['🍆','茄子'],['🧄','蒜片']]],
+   ['豆制品 · 配菜',[['🧈','包浆豆腐'],['🥗','生菜']]]
   ]},
  {title:'涮菜',icon:'i-pot',c:'shabu',desc:'咕嘟咕嘟、七上八下的那一半 🍲',
   groups:[
-   ['肉卷 · 丸滑',[['🐂','肥牛卷'],['🐑','羊肉卷'],['🦐','虾滑'],['🍡','牛肉丸'],['🐟','鱼豆腐'],['🍥','蟹棒']]],
-   ['青菜',[['🥬','娃娃菜'],['🥬','油麦菜'],['🌿','茼蒿'],['🥗','生菜'],['🍃','菠菜']]],
-   ['菌菇',[['🍄','香菇'],['🌾','金针菇'],['🍄','蟹味菇'],['🌰','黑木耳']]],
-   ['豆制品',[['🧊','冻豆腐'],['🫓','豆皮'],['🧆','豆腐泡'],['🌾','腐竹']]],
-   ['主食 · 粉面',[['🍜','宽粉'],['🍝','粉丝'],['🍲','方便面'],['🍘','年糕'],['🍠','山药']]],
-   ['还有',[['🥟','虾饺'],['🥚','鹌鹑蛋'],['🌽','玉米段'],['🥔','土豆片']]]
+   ['肉卷 · 丸滑',[['🐂','肥牛卷'],['🐑','羊肉卷'],['🦐','虾滑'],['🍡','牛肉丸'],['🐟','鱼豆腐']]],
+   ['青菜',[['🥬','娃娃菜'],['🍃','油麦菜'],['🌿','茼蒿'],['🌱','菠菜'],['🌾','贡菜']]],
+   ['菌菇 · 木耳',[['🍄','香菇'],['🌰','黑木耳']]],
+   ['豆制品',[['🧊','冻豆腐'],['🫓','豆皮'],['🧆','豆腐泡'],['🎋','腐竹']]],
+   ['主食 · 粉面',[['🍜','宽粉'],['🍝','粉丝'],['🍲','方便面'],['🍠','山药'],['🥔','土豆片']]],
+   ['特色 · 还有',[['🫙','东北酸菜'],['🥟','虾饺']]]
   ]},
  {title:'再来点点',icon:'i-cup',c:'extra',desc:'蘸料、喝的、甜甜的收尾 🥤',
   groups:[
@@ -282,7 +275,7 @@ let html='';
 DATA.forEach(sec=>{
   html+='<section class="menu" data-title="'+sec.title+'" style="--c:var(--'+sec.c+');--cbg:var(--'+sec.c+'-bg);--cline:var(--'+sec.c+'-line)">'
      +'<div class="shead"><svg><use href="#'+sec.icon+'"/></svg><h2>'+sec.title+'</h2>'
-     +'<span class="cnt">0</span><button class="all">全都要 🙋</button></div>'
+     +'<span class="cnt">0</span><button class="all">全备好了 ✅</button></div>'
      +'<p class="sdesc">'+sec.desc+'</p>';
   sec.groups.forEach(function(g){
     html+='<div class="group"><p class="gname">'+g[0]+'</p><div class="grid">';
@@ -300,9 +293,9 @@ document.getElementById('app').innerHTML=html;
 /* ---------- 元素 ---------- */
 const items=[].slice.call(document.querySelectorAll('.item'));
 const secs=[].slice.call(document.querySelectorAll('section.menu'));
-const who=document.getElementById('who');
 const note=document.getElementById('note');
 const nEl=document.getElementById('n');
+const totEl=document.getElementById('tot');
 const toastEl=document.getElementById('toast');
 const KEY='yakishabu-menu-v1';
 const HEARTS=['💛','🧡','✨','🩷','🤍','💫'];
@@ -331,29 +324,31 @@ document.querySelectorAll('.all').forEach(function(btn){
     const its=[].slice.call(btn.closest('section').querySelectorAll('.item'));
     const allOn=its.every(function(i){return i.classList.contains('on')});
     its.forEach(function(i){i.classList.toggle('on',!allOn)});
-    btn.textContent=allOn?'全都要 🙋':'都不要了 🙈';
-    setTimeout(function(){btn.textContent='全都要 🙋'},1400);
+    btn.textContent=allOn?'全部取消 🙈':'这区齐了 🎉';
+    setTimeout(function(){btn.textContent='全备好了 ✅'},1400);
     save(); count();
   });
 });
 
 function count(){
-  let total=0;
+  let done=0;
   secs.forEach(function(sec){
+    const all=sec.querySelectorAll('.item').length;
     const k=sec.querySelectorAll('.item.on').length;
-    total+=k;
+    done+=k;
     const b=sec.querySelector('.cnt');
-    b.textContent=k;
+    b.textContent=k+'/'+all;
     b.classList.toggle('show',k>0);
   });
-  nEl.textContent=total;
+  nEl.textContent=done;
+  totEl.textContent=items.length;
 }
 
 /* ---------- 存档 ---------- */
 function save(){
   try{
     localStorage.setItem(KEY,JSON.stringify({
-      who:who.value, note:note.value,
+      note:note.value,
       on:items.map(function(e){return e.classList.contains('on')?1:0})
     }));
   }catch(e){}
@@ -362,27 +357,32 @@ function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY)||'null');
     if(!d) return;
-    who.value=d.who||''; note.value=d.note||'';
+    note.value=d.note||'';
     (d.on||[]).forEach(function(v,i){ if(v&&items[i]) items[i].classList.add('on') });
   }catch(e){}
 }
-who.addEventListener('input',save);
 note.addEventListener('input',save);
 
-/* ---------- 生成清单 ---------- */
+/* ---------- 生成采购清单（还没打勾的）---------- */
 function makeText(){
-  const name=who.value.trim();
-  const total=document.querySelectorAll('.item.on').length;
-  const me=name?name:'我';
-  if(!total && !note.value.trim()) return '🍖 '+me+'：还没选好，我再想想～';
+  const left=items.length-document.querySelectorAll('.item.on').length;
+  const memo=note.value.trim();
 
-  let out='🍖 '+me+' 的点菜单\n（烤涮一体 · 9/5 周六 18:00）\n';
+  if(left===0){
+    let s='🎉 全部 '+items.length+' 样都备齐了！\n（烤涮一体 · 9/5 周六 18:00）';
+    if(memo) s+='\n\n【备菜笔记】\n'+memo;
+    return s;
+  }
+
+  let out='🛒 还要买（烤涮一体 · 9/5 周六）\n';
   secs.forEach(function(sec){
-    const picked=[].slice.call(sec.querySelectorAll('.item.on')).map(function(e){return e.dataset.name});
-    if(picked.length) out+='\n【'+sec.dataset.title+'】\n'+picked.join('、')+'\n';
+    const todo=[].slice.call(sec.querySelectorAll('.item'))
+      .filter(function(e){return !e.classList.contains('on')})
+      .map(function(e){return e.dataset.name});
+    if(todo.length) out+='\n【'+sec.dataset.title+'】\n'+todo.join('、')+'\n';
   });
-  if(note.value.trim()) out+='\n【备注】\n'+note.value.trim()+'\n';
-  out+='\n一共 '+total+' 样 · 周六见！🐾';
+  if(memo) out+='\n【备菜笔记】\n'+memo+'\n';
+  out+='\n还差 '+left+' 样（已备好 '+(items.length-left)+'/'+items.length+'）🐾';
   return out;
 }
 
@@ -390,7 +390,7 @@ document.getElementById('copy').addEventListener('click',function(){
   const t=makeText();
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(t).then(
-      function(){toast('复制好了！粘贴发给我就行 🐾')},
+      function(){toast('采购清单已复制 🛒')},
       function(){fallback(t)}
     );
   }else fallback(t);
@@ -402,14 +402,14 @@ function fallback(t){
   let ok=false;
   try{ ok=document.execCommand('copy') }catch(e){}
   ta.remove();
-  toast(ok?'复制好了！粘贴发给我就行 🐾':'长按下面文字手动复制一下～');
+  toast(ok?'采购清单已复制 🛒':'长按下面文字手动复制一下～');
   if(!ok) window.prompt('长按选中并复制：',t);
 }
 
 document.getElementById('clear').addEventListener('click',function(){
-  if(!window.confirm('把勾选的都清掉吗？')) return;
+  if(!window.confirm('把打勾的都清掉，重新备菜？')) return;
   items.forEach(function(i){i.classList.remove('on')});
-  note.value=''; save(); count(); toast('清空啦，重新挑 ✨');
+  note.value=''; save(); count(); toast('清空啦，重新备 ✨');
 });
 
 let tid;
