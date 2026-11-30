@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>烤涮一体 · 周末小聚菜单</title>
+<style>
+:root{
+  --bg:#FFFBF6; --card:#FFFFFF; --ink:#4B3F36; --sub:#A4907C; --line:#F3E8DA;
+  --grill:#EE8E6B; --grill-bg:#FFF3ED; --grill-line:#FBD9C8;
+  --shabu:#7FAF8C; --shabu-bg:#F1F8F2; --shabu-line:#D2E8D7;
+  --extra:#C398BE; --extra-bg:#FAF3F9; --extra-line:#EBD9E8;
+  --rose:#F2B6BE;
+  --shadow:0 6px 20px rgba(192,158,125,.13);
+  --shadow-sm:0 3px 10px rgba(192,158,125,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.65;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+header{position:relative;text-align:center;padding:28px 20px 10px;overflow:hidden}
+header::before,header::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:300px;height:300px;left:-110px;top:-150px;background:radial-gradient(circle,#FFE3CF 0%,rgba(255,227,207,0) 70%)}
+header::after{width:280px;height:280px;right:-100px;top:-120px;background:radial-gradient(circle,#DCEFE1 0%,rgba(220,239,225,0) 70%)}
+.cat{width:116px;height:auto;display:block;margin:0 auto 2px;position:relative;animation:sway 4.5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+h1{font-size:27px;font-weight:800;letter-spacing:.6px;position:relative;margin-bottom:6px}
+h1 .em{color:var(--grill)}
+.when{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line);
+  border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm);position:relative}
+.hi{font-size:14.5px;color:var(--sub);margin-top:12px;position:relative;line-height:1.8}
+.floaty{position:absolute;font-size:19px;opacity:.75;animation:float 5s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-11px) rotate(6deg)}}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 16px 17px;
+  box-shadow:var(--shadow);margin-top:16px}
+.nameline{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
+.nameline input{flex:1;min-width:0;font:inherit;font-weight:700;color:var(--ink);
+  border:none;border-bottom:2.5px dashed var(--grill-line);background:transparent;padding:5px 2px;outline:none}
+.nameline input::placeholder{color:#D3C0AC;font-weight:500}
+.nameline input:focus{border-bottom-color:var(--grill)}
+.howto{font-size:13.5px;color:var(--sub);margin-top:11px;padding-top:11px;border-top:1.5px dashed var(--line);line-height:1.85}
+
+/* ---------- section ---------- */
+section.menu{margin-top:26px}
+.shead{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.shead svg{width:40px;height:40px;flex:0 0 auto}
+.shead h2{font-size:20px;font-weight:800;letter-spacing:.4px;line-height:1.3}
+.shead .cnt{font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;
+  padding:1px 10px;margin-left:2px;opacity:0;transform:scale(.6);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.shead .cnt.show{opacity:1;transform:scale(1)}
+.sdesc{font-size:13px;color:var(--sub);margin:0 0 12px 51px}
+.all{margin-left:auto;flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:700;color:var(--c);
+  background:var(--cbg);border:2px solid var(--cline);border-radius:999px;padding:4px 12px;cursor:pointer;transition:.2s}
+.all:active{transform:scale(.93)}
+
+.group{margin-top:13px}
+.gname{font-size:13px;font-weight:800;color:var(--sub);margin:0 0 7px 3px;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px}
+
+.item{position:relative;display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:16px;
+  background:#fff;border:2px solid var(--line);cursor:pointer;user-select:none;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s;box-shadow:var(--shadow-sm)}
+.item:active{transform:scale(.955)}
+.item.on{background:var(--cbg);border-color:var(--c)}
+.box{width:22px;height:22px;flex:0 0 auto;border-radius:7px;border:2.5px solid #E4D5C5;
+  background:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.item.on .box{background:var(--c);border-color:var(--c)}
+.box svg{width:12px;height:12px;opacity:0;transform:scale(.3);transition:.26s cubic-bezier(.34,1.56,.64,1)}
+.item.on .box svg{opacity:1;transform:scale(1)}
+.ico{font-size:17px;line-height:1;flex:0 0 auto}
+.nm{font-size:14.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop{position:absolute;right:7px;top:0;font-size:15px;pointer-events:none;animation:pop .75s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(2px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.25)}}
+
+/* ---------- divider ---------- */
+.paw{display:flex;align-items:center;justify-content:center;gap:9px;margin:30px 0 4px;opacity:.5}
+.paw svg{width:15px;height:15px;fill:var(--rose)}
+.paw svg:nth-child(2){width:19px;height:19px;transform:rotate(14deg)}
+.paw svg:nth-child(3){transform:rotate(-10deg)}
+
+/* ---------- note ---------- */
+.note label{display:block;font-size:14.5px;font-weight:800;margin-bottom:8px}
+.note textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#FFFDFA;
+  border:2px dashed var(--line);border-radius:14px;padding:10px 12px;min-height:74px;resize:vertical;outline:none;line-height:1.7}
+.note textarea:focus{border-color:var(--rose);border-style:solid}
+.note textarea::placeholder{color:#D3C0AC}
+
+/* ---------- footer ---------- */
+footer{text-align:center;padding:30px 20px 10px}
+.dog{width:112px;height:auto;display:block;margin:0 auto 8px;animation:sway 5.2s ease-in-out infinite;transform-origin:50% 90%}
+footer p{font-size:14.5px;color:var(--sub);line-height:1.9}
+footer b{color:var(--grill)}
+
+/* ---------- sticky bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,251,246,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:2px solid var(--line);
+  padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+.barin{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:11px}
+.tally{font-size:14px;font-weight:700;line-height:1.35;flex:0 0 auto}
+.tally b{font-size:19px;color:var(--grill)}
+.tally small{display:block;font-size:11.5px;color:var(--sub);font-weight:600}
+.btn{flex:1;font:inherit;font-size:15.5px;font-weight:800;letter-spacing:.5px;color:#fff;
+  background:linear-gradient(135deg,#F0956F,#EE7F8E);border:none;border-radius:16px;padding:13px 10px;cursor:pointer;
+  box-shadow:0 5px 15px rgba(238,135,110,.33);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.96)}
+.clr{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:700;color:var(--sub);background:none;border:none;
+  cursor:pointer;padding:6px 2px;text-decoration:underline;text-decoration-style:dotted}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:#4B3F36;color:#fff;font-size:14px;font-weight:700;padding:11px 20px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(75,63,54,.3);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.34,1.56,.64,1);z-index:60;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:380px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .nm{font-size:14px}
+  h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="floaty" style="left:7%;top:28%;animation-delay:0s">🥬</span>
+  <span class="floaty" style="right:8%;top:22%;animation-delay:.9s">🍄</span>
+  <span class="floaty" style="left:14%;top:62%;animation-delay:1.8s">🌽</span>
+  <span class="floaty" style="right:13%;top:66%;animation-delay:2.6s">🍖</span>
+
+  <svg class="cat" viewBox="0 0 120 108" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 62 L24 46 L45 53 Z" fill="#F7D6B8" stroke="#B5896A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M90 62 L96 46 L75 53 Z" fill="#F7D6B8" stroke="#B5896A" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="74" rx="33" ry="28" fill="#FDEEDD" stroke="#B5896A" stroke-width="3"/>
+    <circle cx="40" cy="30" r="13" fill="#fff" stroke="#C9A98C" stroke-width="3"/>
+    <circle cx="80" cy="30" r="13" fill="#fff" stroke="#C9A98C" stroke-width="3"/>
+    <circle cx="60" cy="24" r="15" fill="#fff" stroke="#C9A98C" stroke-width="3"/>
+    <rect x="36" y="36" width="48" height="13" rx="6.5" fill="#FFF7EF" stroke="#C9A98C" stroke-width="3"/>
+    <ellipse cx="41" cy="81" rx="6.5" ry="4.2" fill="#F4AEB7" opacity=".7"/>
+    <ellipse cx="79" cy="81" rx="6.5" ry="4.2" fill="#F4AEB7" opacity=".7"/>
+    <ellipse cx="49" cy="72" rx="3.6" ry="4.6" fill="#5A4636"/>
+    <ellipse cx="71" cy="72" rx="3.6" ry="4.6" fill="#5A4636"/>
+    <circle cx="50.3" cy="70.3" r="1.2" fill="#fff"/>
+    <circle cx="72.3" cy="70.3" r="1.2" fill="#fff"/>
+    <path d="M57 80 h6 l-3 3.2 z" fill="#E59AA2"/>
+    <path d="M60 83.5 q-4.5 4.5 -8 .8" stroke="#B5896A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M60 83.5 q4.5 4.5 8 .8" stroke="#B5896A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M26 70 h9 M26 78 h9" stroke="#D8BCA1" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M94 70 h-9 M94 78 h-9" stroke="#D8BCA1" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+
+  <h1>烤<span class="em">涮</span>一体 · 周末小聚</h1>
+  <div class="when">🗓 9 月 5 日 周六 · 18:00 · 我家</div>
+  <p class="hi">欢迎来我家吃烤涮一体！🍻<br>下面是菜单，<b>勾你想吃的</b>，我提前买好～</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="nameline">
+      <span>我是</span>
+      <input id="who" placeholder="写下你的名字吧～" maxlength="12" autocomplete="off">
+      <span>🐾</span>
+    </div>
+    <p class="howto">💡 想吃的点一下就好，<b>可以多选</b>；选完拉到最底下点「复制我的清单」，粘贴发给我就行啦 💛</p>
+  </div>
+
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-check" viewBox="0 0 14 14">
+      <path d="M2 7.4 L5.4 10.8 L12 3.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-grill" viewBox="0 0 48 48">
+      <path d="M24 5.5 q6.5 7 1.5 12.2 q-2.2 2.3 -4.6 1.2 q-5 -2.6 -1.4 -8 q1.6 -3.4 4.5 -5.4 z" fill="#F6A96F" stroke="#E07F4E" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M12 36 l-3.5 7.5 M36 36 l3.5 7.5" stroke="#B5896A" stroke-width="2.8" stroke-linecap="round"/>
+      <ellipse cx="24" cy="30" rx="19" ry="7.6" fill="#FFF3EA" stroke="#B5896A" stroke-width="2.8"/>
+      <path d="M9.5 28 h29 M12 33 h24" stroke="#DCA882" stroke-width="2.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pot" viewBox="0 0 48 48">
+      <path d="M17 12 q4.5 -5 0 -9.5" stroke="#A9C9B2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M24 9.5 q4.5 -5 0 -9.5" stroke="#A9C9B2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M31 12 q4.5 -5 0 -9.5" stroke="#A9C9B2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M7 24 q-5 1.5 -5 6" stroke="#6E9A7B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M41 24 q5 1.5 5 6" stroke="#6E9A7B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M7 22 h34 l-3.4 15 a6 6 0 0 1 -5.8 4.6 h-15.6 a6 6 0 0 1 -5.8 -4.6 z" fill="#F4FAF5" stroke="#6E9A7B" stroke-width="2.8" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="22" rx="17" ry="5" fill="#CDE6D4" stroke="#6E9A7B" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 48 48">
+      <path d="M31 8.5 l6.5 -5.5" stroke="#A9789F" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M14 14 h20 l-2.6 24.5 a5 5 0 0 1 -5 4.5 h-4.8 a5 5 0 0 1 -5 -4.5 z" fill="#FBF3FA" stroke="#A9789F" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="21" cy="26" r="2.1" fill="#C398BE" opacity=".55"/>
+      <circle cx="26.5" cy="33" r="2.1" fill="#C398BE" opacity=".55"/>
+      <ellipse cx="24" cy="14" rx="10" ry="3.7" fill="#E8CFE4" stroke="#A9789F" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="16.2" rx="6.2" ry="5.2"/>
+      <circle cx="4.8" cy="9" r="2.7"/><circle cx="9.6" cy="5.3" r="2.7"/>
+      <circle cx="14.4" cy="5.3" r="2.7"/><circle cx="19.2" cy="9" r="2.7"/>
+    </symbol>
+  </svg>
+
+  <div id="app"></div>
+
+  <div class="paw">
+    <svg><use href="#i-paw"/></svg><svg><use href="#i-paw"/></svg><svg><use href="#i-paw"/></svg>
+  </div>
+
+  <div class="card note">
+    <label>🌸 有什么忌口 / 过敏 / 特别想吃的？</label>
+    <textarea id="note" placeholder="比如：不吃香菜、对虾过敏、想喝奶茶、要多一点肥牛～"></textarea>
+  </div>
+
+  <footer>
+    <svg class="dog" viewBox="0 0 120 104" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="27" cy="58" rx="11.5" ry="21" fill="#E6C29A" stroke="#A9825F" stroke-width="3"/>
+      <ellipse cx="93" cy="58" rx="11.5" ry="21" fill="#E6C29A" stroke="#A9825F" stroke-width="3"/>
+      <ellipse cx="60" cy="54" rx="32" ry="29" fill="#FCEDDA" stroke="#A9825F" stroke-width="3"/>
+      <ellipse cx="38" cy="59" rx="6" ry="4" fill="#F4AEB7" opacity=".62"/>
+      <ellipse cx="82" cy="59" rx="6" ry="4" fill="#F4AEB7" opacity=".62"/>
+      <ellipse cx="48" cy="47" rx="3.6" ry="4.6" fill="#5A4636"/>
+      <ellipse cx="72" cy="47" rx="3.6" ry="4.6" fill="#5A4636"/>
+      <circle cx="49.3" cy="45.4" r="1.2" fill="#fff"/>
+      <circle cx="73.3" cy="45.4" r="1.2" fill="#fff"/>
+      <path d="M55 74 q5 9.5 10 0 z" fill="#F08D9B" stroke="#D4707F" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="67" rx="16" ry="11.5" fill="#FFF9F2" stroke="#A9825F" stroke-width="2.6"/>
+      <ellipse cx="60" cy="61" rx="5.2" ry="4" fill="#5A4636"/>
+      <path d="M60 65 v4.4" stroke="#5A4636" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M60 69.4 q-4.5 4 -7.5 .4" stroke="#5A4636" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M60 69.4 q4.5 4 7.5 .4" stroke="#5A4636" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p>锅已经洗好了，肉也在路上 🛒<br><b>周六见！</b> 空着肚子来就行 💛</p>
+  </footer>
+
+</div>
+
+<div class="bar">
+  <div class="barin">
+    <div class="tally"><b id="n">0</b> 样<small>已选好</small></div>
+    <button class="btn" id="copy">📋 复制我的清单</button>
+    <button class="clr" id="clear">清空</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA=[
+ {title:'烤肉',icon:'i-grill',c:'grill',desc:'刷上油、滋滋作响的那一半 🔥',
+  groups:[
+   ['牛肉',[['🥩','雪花牛肉'],['🥩','牛小排'],['🐂','肥牛片'],['👅','厚切牛舌']]],
+   ['猪 · 鸡 · 羊',[['🥓','五花肉'],['🍖','梅花肉'],['🍗','鸡翅中'],['🍢','鸡软骨'],['🐑','羊肉串'],['🌭','小香肠']]],
+   ['海鲜',[['🦐','大虾'],['🦪','扇贝'],['🦑','鱿鱼须'],['🐟','秋刀鱼']]],
+   ['烤蔬菜',[['🍄','杏鲍菇'],['🧅','洋葱圈'],['🫑','彩椒'],['🌽','玉米'],['🍠','红薯片'],['🍆','茄子'],['🎃','南瓜片'],['🧄','蒜片']]],
+   ['加料',[['🍘','年糕'],['🧀','芝士'],['🥬','生菜包肉'],['🍍','菠萝'],['🥔','土豆片']]]
+  ]},
+ {title:'涮菜',icon:'i-pot',c:'shabu',desc:'咕嘟咕嘟、七上八下的那一半 🍲',
+  groups:[
+   ['肉卷 · 丸滑',[['🐂','肥牛卷'],['🐑','羊肉卷'],['🦐','虾滑'],['🍡','牛肉丸'],['🐟','鱼豆腐'],['🍥','蟹棒']]],
+   ['青菜',[['🥬','娃娃菜'],['🥬','油麦菜'],['🌿','茼蒿'],['🥗','生菜'],['🍃','菠菜']]],
+   ['菌菇',[['🍄','香菇'],['🍄','金针菇'],['🍄','蟹味菇'],['🌰','黑木耳']]],
+   ['豆制品',[['🧊','冻豆腐'],['🫓','豆皮'],['🧆','豆腐泡'],['🌾','腐竹']]],
+   ['主食 · 粉面',[['🍜','宽粉'],['🍝','粉丝'],['🍲','方便面'],['🍘','年糕'],['🍠','山药']]],
+   ['还有',[['🥟','虾饺'],['🥚','鹌鹑蛋'],['🌽','玉米段'],['🥔','土豆片']]]
+  ]},
+ {title:'再来点点',icon:'i-cup',c:'extra',desc:'蘸料、喝的、甜甜的收尾 🥤',
+  groups:[
+   ['蘸料',[['🥜','麻酱'],['🌶','辣椒油'],['🧄','蒜泥'],['🍯','韩式烤肉酱'],['🍋','柠檬汁'],['🌿','香菜']]],
+   ['喝的',[['🍺','啤酒'],['🥤','可乐'],['🧋','奶茶'],['💧','气泡水'],['🍷','梅子酒'],['🫖','大麦茶']]],
+   ['甜点',[['🍦','冰淇淋'],['🍉','西瓜'],['🍇','葡萄'],['🍮','布丁']]]
+  ]}
+];
+
+/* ---------- 渲染 ---------- */
+let html='';
+DATA.forEach(sec=>{
+  html+='<section class="menu" data-title="'+sec.title+'" style="--c:var(--'+sec.c+');--cbg:var(--'+sec.c+'-bg);--cline:var(--'+sec.c+'-line)">'
+     +'<div class="shead"><svg><use href="#'+sec.icon+'"/></svg><h2>'+sec.title+'</h2>'
+     +'<span class="cnt">0</span><button class="all">全都要 🙋</button></div>'
+     +'<p class="sdesc">'+sec.desc+'</p>';
+  sec.groups.forEach(function(g){
+    html+='<div class="group"><p class="gname">'+g[0]+'</p><div class="grid">';
+    g[1].forEach(function(it){
+      html+='<div class="item" data-name="'+it[1]+'">'
+         +'<span class="box"><svg><use href="#i-check"/></svg></span>'
+         +'<span class="ico">'+it[0]+'</span><span class="nm">'+it[1]+'</span></div>';
+    });
+    html+='</div></div>';
+  });
+  html+='</section>';
+});
+document.getElementById('app').innerHTML=html;
+
+/* ---------- 元素 ---------- */
+const items=[].slice.call(document.querySelectorAll('.item'));
+const secs=[].slice.call(document.querySelectorAll('section.menu'));
+const who=document.getElementById('who');
+const note=document.getElementById('note');
+const nEl=document.getElementById('n');
+const toastEl=document.getElementById('toast');
+const KEY='yakishabu-menu-v1';
+const HEARTS=['💛','🧡','✨','🩷','🤍','💫'];
+
+/* ---------- 交互 ---------- */
+items.forEach(function(el,i){
+  el.dataset.i=i;
+  el.addEventListener('click',function(){
+    el.classList.toggle('on');
+    if(el.classList.contains('on')) pop(el);
+    save(); count();
+  });
+});
+
+function pop(el){
+  const s=document.createElement('span');
+  s.className='pop';
+  s.textContent=HEARTS[Math.floor(Math.random()*HEARTS.length)];
+  el.appendChild(s);
+  setTimeout(function(){s.remove()},760);
+}
+
+document.querySelectorAll('.all').forEach(function(btn){
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    const its=[].slice.call(btn.closest('section').querySelectorAll('.item'));
+    const allOn=its.every(function(i){return i.classList.contains('on')});
+    its.forEach(function(i){i.classList.toggle('on',!allOn)});
+    btn.textContent=allOn?'全都要 🙋':'都不要了 🙈';
+    setTimeout(function(){btn.textContent='全都要 🙋'},1400);
+    save(); count();
+  });
+});
+
+function count(){
+  let total=0;
+  secs.forEach(function(sec){
+    const k=sec.querySelectorAll('.item.on').length;
+    total+=k;
+    const b=sec.querySelector('.cnt');
+    b.textContent=k;
+    b.classList.toggle('show',k>0);
+  });
+  nEl.textContent=total;
+}
+
+/* ---------- 存档 ---------- */
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify({
+      who:who.value, note:note.value,
+      on:items.map(function(e){return e.classList.contains('on')?1:0})
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!d) return;
+    who.value=d.who||''; note.value=d.note||'';
+    (d.on||[]).forEach(function(v,i){ if(v&&items[i]) items[i].classList.add('on') });
+  }catch(e){}
+}
+who.addEventListener('input',save);
+note.addEventListener('input',save);
+
+/* ---------- 生成清单 ---------- */
+function makeText(){
+  const name=who.value.trim();
+  const total=document.querySelectorAll('.item.on').length;
+  const me=name?name:'我';
+  if(!total && !note.value.trim()) return '🍖 '+me+'：还没选好，我再想想～';
+
+  let out='🍖 '+me+' 的点菜单\n（烤涮一体 · 9/5 周六 18:00）\n';
+  secs.forEach(function(sec){
+    const picked=[].slice.call(sec.querySelectorAll('.item.on')).map(function(e){return e.dataset.name});
+    if(picked.length) out+='\n【'+sec.dataset.title+'】\n'+picked.join('、')+'\n';
+  });
+  if(note.value.trim()) out+='\n【备注】\n'+note.value.trim()+'\n';
+  out+='\n一共 '+total+' 样 · 周六见！🐾';
+  return out;
+}
+
+document.getElementById('copy').addEventListener('click',function(){
+  const t=makeText();
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(
+      function(){toast('复制好了！粘贴发给我就行 🐾')},
+      function(){fallback(t)}
+    );
+  }else fallback(t);
+});
+function fallback(t){
+  const ta=document.createElement('textarea');
+  ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  let ok=false;
+  try{ ok=document.execCommand('copy') }catch(e){}
+  ta.remove();
+  toast(ok?'复制好了！粘贴发给我就行 🐾':'长按下面文字手动复制一下～');
+  if(!ok) window.prompt('长按选中并复制：',t);
+}
+
+document.getElementById('clear').addEventListener('click',function(){
+  if(!window.confirm('把勾选的都清掉吗？')) return;
+  items.forEach(function(i){i.classList.remove('on')});
+  note.value=''; save(); count(); toast('清空啦，重新挑 ✨');
+});
+
+let tid;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(tid);
+  tid=setTimeout(function(){toastEl.classList.remove('show')},2200);
+}
+
+load(); count();
+</script>
+</body>
+</html>
